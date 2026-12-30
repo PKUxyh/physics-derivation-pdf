@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=19mm,bottom=19mm,left=17mm,right=17mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,helvet}
+\usepackage[hidelinks,bookmarksopen=true,bookmarksnumbered]{hyperref}
+% Standard PDF Helvetica with TeXBase1 encoding. Leave TeX math in Computer Modern.
+\pdfmapline{=phvr8r Helvetica "TeXBase1Encoding ReEncodeFont" <8r.enc}
+\pdfmapline{=phvb8r Helvetica-Bold "TeXBase1Encoding ReEncodeFont" <8r.enc}
+\pdfmapline{=phvro8r Helvetica-Oblique "TeXBase1Encoding ReEncodeFont" <8r.enc}
+\pdfmapline{=phvbo8r Helvetica-BoldOblique "TeXBase1Encoding ReEncodeFont" <8r.enc}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{risk}{HTML}{AC151C}\definecolor{mathnote}{HTML}{63398B}
+\setlength\parindent{0pt}\setlength\parskip{4pt}\raggedbottom\linespread{1.13}
+\newcommand{\module}[3]{\clearpage\phantomsection\pdfbookmark[1]{#1 / #2}{mod#1}\setcounter{equation}{0}\renewcommand\theequation{#1.\arabic{equation}}\renewcommand\theHequation{#1.\arabic{equation}}{\fontsize{9}{11}\selectfont\bfseries #1\quad #3\hfill\thepage\par}\hrule height .7pt\vspace{3mm}{\fontsize{22}{25}\selectfont\bfseries #2\par}\vspace{3mm}}
+\newcommand{\head}[1]{\par{\fontsize{13}{15}\selectfont\bfseries #1\par}\nopagebreak}
+\newcommand{\audit}[1]{\par{\color{risk}\bfseries\boldmath #1\par}}
+\newcommand{\aside}[2]{{\bfseries #1}\par #2}
+\newcommand{\row}[2]{\par\noindent\begin{minipage}[t]{.703\linewidth}\raggedright\setlength\parskip{4pt}\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}#1\end{minipage}\hfill\begin{minipage}[t]{.252\linewidth}\raggedright\color{mathnote}\fontsize{9.3}{11.7}\selectfont\setlength\parskip{3pt}#2\end{minipage}\par\vspace{3mm}}
+\pagestyle{empty}
+% Use a stable key. The declaration prints the first definition and queues a glossary row.
+\newcommand{\SymbolRows}{}
+\newcommand{\Entry}[3]{\par\noindent\hangindent=1.5em\textbf{\boldmath $#1$}\quad #2\enspace (#3)\par}
+\makeatletter
+\newcommand{\DeclareSymbol}[4]{%
+  \ifcsname phys@#1\endcsname\PackageError{notation}{Duplicate key #1}{Use one key per quantity}\fi
+  \expandafter\gdef\csname phys@#1\endcsname{#2}%
+  \Entry{#2}{#3}{#4}%
+  \g@addto@macro\SymbolRows{\Entry{#2}{#3}{#4}}}
+\newcommand{\sym}[1]{\ifcsname phys@#1\endcsname\ensuremath{\csname phys@#1\endcsname}\else\PackageError{notation}{Undefined key #1}{Declare the symbol first}\fi}
+\makeatother
+\newcommand{\SymbolIndex}{\module{S}{Symbol index}{REFERENCE}\SymbolRows}
+\begin{document}
+\pdfbookmark[0]{Worked example}{worked}
+\module{A1}{Cooling in a constant environment}{HEAT TRANSFER}
+\row{\head{State the balance}
+We seek the temperature of a warm object as it exchanges heat with a large reservoir. Define the following quantities.
+\DeclareSymbol{time}{t}{Elapsed time, nonnegative}{s}
+\DeclareSymbol{temp}{T}{Uniform object temperature as a function of time}{K}
+\DeclareSymbol{ambient}{T_{\rm a}}{Constant reservoir temperature}{K}
+\DeclareSymbol{initial}{T_0}{Object temperature at the start}{K}
+\DeclareSymbol{capacity}{C}{Positive heat capacity of the object}{J per K}
+\DeclareSymbol{conductance}{G}{Positive thermal conductance to the reservoir}{W per K}
+\audit{Assume internal equilibration is fast compared with cooling. Treat heat capacity and conductance as constant and neglect internal heat sources.}
+\DeclareSymbol{heat}{\dot Q}{Heat flow into the object, signed}{W}
+\audit{Assume a linear heat transfer law. Heat flows out of a warmer object, so the incoming flow is negative.}
+Energy conservation gives the first line. The linear law gives the second. Substitute the second into the first.
+\begin{align}
+\sym{capacity}\frac{\mathrm d\sym{temp}}{\mathrm d\sym{time}}&=\sym{heat},\\
+\sym{heat}&=-\sym{conductance}(\sym{temp}-\sym{ambient}).
+\end{align}
+\begin{equation}
+\sym{capacity}\frac{\mathrm d\sym{temp}}{\mathrm d\sym{time}}=-\sym{conductance}(\sym{temp}-\sym{ambient}).\label{balance}
+\end{equation}}{\aside{Model check}{Compare the internal diffusion time with the cooling time derived below. A large temperature difference between the surface and centre would invalidate a single temperature description.}}
+\row{\head{Shift to the temperature excess}
+\DeclareSymbol{excess}{\theta}{Object temperature minus reservoir temperature}{K}
+Define the excess and differentiate term by term. The reservoir is constant, so its derivative is zero.
+\begin{align}
+\sym{excess}&=\sym{temp}-\sym{ambient},\\
+\frac{\mathrm d\sym{excess}}{\mathrm d\sym{time}}&=\frac{\mathrm d\sym{temp}}{\mathrm d\sym{time}}-\frac{\mathrm d\sym{ambient}}{\mathrm d\sym{time}}\\
+&=\frac{\mathrm d\sym{temp}}{\mathrm d\sym{time}}-0\\
+&=\frac{\mathrm d\sym{temp}}{\mathrm d\sym{time}}.
+\end{align}}{\aside{Units}{The differential operator measures change per unit time. Both sides of Eq.~\eqref{balance} have units of watts.}}
+\module{A2}{Separate the variables}{HEAT TRANSFER}
+\row{\head{Divide only by nonzero quantities}
+Insert the excess into Eq.~\eqref{balance}. Divide both sides by the positive heat capacity, then cancel the common factor.
+\begin{align}
+\sym{capacity}\frac{\mathrm d\sym{excess}}{\mathrm d\sym{time}}&=-\sym{conductance}\sym{excess},\\
+\frac{\sym{capacity}}{\sym{capacity}}\frac{\mathrm d\sym{excess}}{\mathrm d\sym{time}}&=-\frac{\sym{conductance}}{\sym{capacity}}\sym{excess},\\
+\frac{\mathrm d\sym{excess}}{\mathrm d\sym{time}}&=-\frac{\sym{conductance}}{\sym{capacity}}\sym{excess}.
+\end{align}
+\audit{If the initial temperature equals the reservoir temperature, zero excess solves the balance for all times. For the following logarithm take a warmer initial object and work where the excess is positive.}}
+{\aside{Excluded case}{Dividing by the excess would lose the equilibrium solution. A cooler initial object can be treated by integrating the absolute value in the logarithm.}}
+\row{\head{Integrate from the initial state}
+\DeclareSymbol{start}{\theta_0}{Positive initial temperature excess}{K}
+\DeclareSymbol{dummyTemp}{u}{Integration variable for positive excess}{K}
+\DeclareSymbol{dummyTime}{\tau}{Integration variable for elapsed time}{seconds}
+Initially $\sym{start}=\sym{initial}-\sym{ambient}$. Divide by the excess, cancel it on the right, then multiply by the time differential.
+\begin{align}
+\frac{1}{\sym{excess}}\frac{\mathrm d\sym{excess}}{\mathrm d\sym{time}}&=-\frac{\sym{conductance}}{\sym{capacity}}\frac{\sym{excess}}{\sym{excess}},\\
+\frac{1}{\sym{excess}}\frac{\mathrm d\sym{excess}}{\mathrm d\sym{time}}&=-\frac{\sym{conductance}}{\sym{capacity}},\\
+\frac{\mathrm d\sym{excess}}{\sym{excess}}&=-\frac{\sym{conductance}}{\sym{capacity}}\mathrm d\sym{time},\\
+\int_{\sym{start}}^{\sym{excess}}\frac{\mathrm d\sym{dummyTemp}}{\sym{dummyTemp}}&=-\frac{\sym{conductance}}{\sym{capacity}}\int_0^{\sym{time}}\mathrm d\sym{dummyTime}.
+\end{align}}{\aside{Limits}{When elapsed time runs from zero to its current value, the excess runs from its initial value to its current value. The integral on the left has decreasing limits.}}
+\module{A3}{Evaluate the definite integrals}{HEAT TRANSFER}
+\row{\head{Evaluate both endpoints}
+Use a dimensionless argument for the natural logarithm. By the chain rule,
+\begin{align}
+\frac{\mathrm d}{\mathrm d\sym{dummyTemp}}\ln\frac{\sym{dummyTemp}}{\sym{start}}&=\frac{1}{\sym{dummyTemp}/\sym{start}}\frac{\mathrm d}{\mathrm d\sym{dummyTemp}}\frac{\sym{dummyTemp}}{\sym{start}}\\
+&=\frac{\sym{start}}{\sym{dummyTemp}}\frac{1}{\sym{start}}\\
+&=\frac{1}{\sym{dummyTemp}}.
+\end{align}
+Use this antiderivative on the left. On the right the integrand is one, so its antiderivative is the integration variable.
+\begin{align}
+\left[\ln\frac{\sym{dummyTemp}}{\sym{start}}\right]_{\sym{start}}^{\sym{excess}}&=-\frac{\sym{conductance}}{\sym{capacity}}[\sym{dummyTime}]_0^{\sym{time}},\\
+\ln\frac{\sym{excess}}{\sym{start}}-\ln\frac{\sym{start}}{\sym{start}}&=-\frac{\sym{conductance}}{\sym{capacity}}(\sym{time}-0),\\
+\ln\frac{\sym{excess}}{\sym{start}}-\ln 1&=-\frac{\sym{conductance}}{\sym{capacity}}(\sym{time}-0),\\
+\ln\frac{\sym{excess}}{\sym{start}}-\ln 1&=-\frac{\sym{conductance}}{\sym{capacity}}\sym{time},\\
+\ln\frac{\sym{excess}}{\sym{start}}&=-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}.
+\end{align}}{\aside{Chain rule}{The derivative of the logarithm is the reciprocal of its argument times the derivative of that argument. The initial excess cancels in the product.}}
+\module{A4}{Recover the temperature and test the result}{HEAT TRANSFER}
+\row{\head{Undo the logarithm and restore the offset}
+Apply the exponential to both sides. Multiply by the initial excess, substitute the two definitions, then add the reservoir temperature to both sides.
+\begin{align}
+\exp\left(\ln\frac{\sym{excess}}{\sym{start}}\right)&=\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\frac{\sym{excess}}{\sym{start}}&=\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\sym{start}\frac{\sym{excess}}{\sym{start}}&=\sym{start}\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\sym{excess}&=\sym{start}\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\sym{temp}-\sym{ambient}&=\sym{start}\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\sym{temp}-\sym{ambient}&=(\sym{initial}-\sym{ambient})\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\sym{temp}-\sym{ambient}+\sym{ambient}&=\sym{ambient}+(\sym{initial}-\sym{ambient})\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right),\\
+\sym{temp}&=\sym{ambient}+(\sym{initial}-\sym{ambient})\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\sym{time}\right).
+\end{align}
+\audit{The excess stays positive at every finite time on this branch. At zero time the exponential is one. At long times it tends to zero, leaving the reservoir temperature.}}{\aside{Cooling time}{The ratio $\sym{capacity}/\sym{conductance}$ is a time in seconds. At that time the excess has fallen to $\exp(-1)$ of its initial value.}}
+\row{\head{Check the initial condition}
+Set elapsed time to zero. The exponential of zero equals one.
+\begin{align}
+\sym{temp}(0)&=\sym{ambient}+(\sym{initial}-\sym{ambient})\exp\left(-\frac{\sym{conductance}}{\sym{capacity}}\,0\right)\\
+&=\sym{ambient}+(\sym{initial}-\sym{ambient})\exp(0)\\
+&=\sym{ambient}+(\sym{initial}-\sym{ambient})\cdot 1\\
+&=\sym{ambient}+\sym{initial}-\sym{ambient}\\
+&=\sym{initial}.
+\end{align}}{\aside{Sanity check}{The final line must equal the prescribed initial temperature, regardless of the conductance.}}
+\SymbolIndex
+\end{document}
