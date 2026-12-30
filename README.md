@@ -1,6 +1,8 @@
-# Physics Derivation PDF
+# Physics Derivation PDF 4.0
 
 One standalone skill for developing a physics derivation, checking its assumptions and producing an editable LaTeX handout. Default output is English. Physical assumptions appear in bold red. Small purple notes sit beside the algebra. The main argument stays in black.
+
+In teaching handouts, link reused equations to their exact numbered lines in both columns. Reserve chapter links for the reading guide. The bundled build checks the compiled hyperref targets of `\eqref` in the supplied template. Review the mathematical meaning separately.
 
 ## Use
 
@@ -21,6 +23,7 @@ Run from the repository root on a reviewed copy. These commands work without an 
 ```sh
 python -c "from pathlib import Path; import shutil; Path('demo').mkdir(); shutil.copyfile('assets/main.tex','demo/main.tex')"
 python scripts/notation.py demo/main.tex
+python scripts/teaching.py demo/main.tex demo/review
 python scripts/build.py demo/main.tex
 pdffonts demo/main.pdf
 python -B -m unittest discover -s tests
@@ -31,3 +34,6 @@ The example derives Newton's cooling law. The build checks the notation register
 ## What is checked
 
 `\DeclareSymbol{time}{t}{Elapsed time}{s}` prints a local definition. Use `\sym{time}` in equations and finish with `\SymbolIndex`. Duplicate keys, common duplicate spellings of glyphs, use before declaration, missing fields and missing final indexes fail the standard build. The checker follows local, literal TeX includes. It does not understand arbitrary macro expansion, bare mathematical letters, image labels or the physical meaning of a declaration. Review those manually. The agent checks for skipped reasoning and physical validity. The script cannot prove them.
+
+See [teaching protocol](references/teaching.md) for independent reading checks, symbol metadata and separate source records. The normal build rejects missing local targets, common handwritten citations and edition markers. The review command flags possible bare letters for inspection. Use a fresh review directory.
+After compilation run `python scripts/pdf_links.py demo/main.pdf` with pypdf installed to check actual PDF destinations. This verifies the existence of each link target. A human or independent reviewer checks that the destination explains the correct step.

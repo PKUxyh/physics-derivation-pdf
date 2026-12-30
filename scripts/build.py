@@ -10,7 +10,9 @@ def build(src, replace=False, engine='pdflatex', faithful=False):
         raise SystemExit('Existing PDF protected. Use a new directory or --replace for your generated draft.')
     if not faithful:
         from notation import validate
+        from teaching import check
         try:
+            check(src)
             print('Registered symbols checked:', validate(src))
         except (ValueError, OSError) as exc:
             raise SystemExit(str(exc))
@@ -29,6 +31,10 @@ def build(src, replace=False, engine='pdflatex', faithful=False):
         issues = [s for s in log.splitlines() if re.search(r'Overfull \\[hv]box|Missing character:|undefined references|multiply defined|Rerun to get|Citation .* undefined|Reference .* undefined|destination with the same identifier',s,re.I)]
         if issues:
             raise SystemExit('\n'.join(issues))
+        if not faithful:
+            from teaching import check_equation_targets, body
+            aux='\n'.join(f.read_text('utf8',errors='replace') for f in out.rglob('*.aux'))
+            check_equation_targets(body(src),aux)
         pdf = out/src.with_suffix('.pdf').name
         subprocess.run(['pdftoppm','-png','-r','115',str(pdf),str(out/'page')],check=True)
         pages = sorted(out.glob('page-*.png'))

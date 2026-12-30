@@ -1,4 +1,4 @@
 interface:
   display_name: "Physics Derivation PDF"
   short_description: "Step-by-step physics derivations with notation checks and PDF output"
-  default_prompt: "Use $physics-derivation-pdf to derive the result without skipped steps, define each symbol before use, audit the physics and produce an editable English PDF."
+  default_prompt: "Use $physics-derivation-pdf to derive the result without skipped steps, define each symbol before use, audit the physics and produce a self-contained English PDF. Keep references and reviews separate."
